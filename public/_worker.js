@@ -3,7 +3,8 @@ export default {
     const ua = (request.headers.get("user-agent") || "").toLowerCase();
     if ((ua.includes("curl") || ua.includes("wget") || ua.includes("httpie")) && new URL(request.url).pathname === "/") {
       const url = new URL(request.url);
-      const count = Math.min(Math.max(parseInt(url.searchParams.get("n") || "1"), 1), 100);
+      const parsed = parseInt(url.searchParams.get("n") || "1");
+      const count = Math.min(Math.max(Number.isFinite(parsed) ? parsed : 1, 1), 100);
       let uuids = [];
       for (let i = 0; i < count; i++) {
         uuids.push(crypto.randomUUID());
